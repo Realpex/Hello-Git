@@ -1,0 +1,222 @@
+
+Cree un alias en MacOS para ir directo a la carpeta donde está mi proyecto de practica git
+
+	nano ~/.zshrc (Abrir el archivo de configuración de la terminal)
+
+	alias iragit="cd /Users/realpex/Desktop/Hello\ Git" (Añadir alias)
+
+	Presionar "Control + O" para guardar
+
+	Presionar "Enter" para confirmar el nombre del archivo
+
+	Presiona "Control + X" para salir del editor "nano"
+
+	source ~/.zshrc (Aplicar los cambios sin reiniciar la terminal)
+
+
+
+Saber que hay en carpeta
+	ls
+ 
+
+Cambiar de directorio
+	cd
+
+
+Limpiar la vista en terminal
+	clear
+
+
+Crear carpeta
+	mkdir "Nombre"
+
+
+Retroceder de carpeta 
+	cd ..
+
+
+Incluir todo lo de la carpeta(Se usa punto)
+	. (Ejemplo open .)
+
+
+Comando para abrir VS Code desde terminal
+	code .
+
+
+Establecer configuración a nivel global de nombre
+	git config --global user.name "Nombre"
+
+
+Establecer email a nivel global
+	git config --global user-email "Nombre@dominio.com"
+
+
+Inicializar el contexto de un control de versiones en la raíz del proyecto
+	git init
+
+
+Cambiar nombre de rama principal de master a main
+	git branch -m main
+
+
+Ver el estado de git
+	git status
+
+
+Agregar los ficheros a git
+	git add nombre_del_ficher.extension
+
+
+Crear un commit 
+	git commit -m "Mensaje"
+
+
+Ver los commits 
+	git log
+
+
+Situarnos en un punto concreto
+	git checkout nombre_del_ficher.extension
+
+	git checkout 844939c (hash del commit ej: 844939c...)
+
+        git checkout HEEAD 
+
+
+Volver a la última 
+	git reset
+
+
+Ver como rama los commits
+	git log --graph
+
+
+Que se vea más bonito
+	git log --graph --pretty=oneline
+
+	git log --graph --decorate --all --oneline
+
+
+Poner un alias a comandos para ejecutar con un alias
+	git configuración --globañ alias.tree "log --graph --decorate
+--oneline"
+	
+	(Con el alias tree se hace todo lo que esta entre comillas)
+
+
+Como crear un fichero git ignore para ignorar cosas que no queremos 
+	touch .gitignore (crea un fichero .gitignore)
+
+	Adentro ponemos los ficheros que no queremos tener en cuenta
+
+	**/(nombre del fichero)
+	**/.DS_Store (Fichero del sistema MacOS)
+
+
+Para ver las diferencias que hemos hecho con referencia al commit
+	git diff
+
+
+Para resetear cambios o situarnos n un punto concreto de nuestra linea de tiempo
+	git reset --hard 844939c (-- porque es un parámetro)
+
+	(funciona tanto adelante como atrás)
+
+Para revisar el historial completo de interacciones que hemos hecho en git
+	git reflog
+
+	(Es el log completo)
+
+Crear un tag (versiones o puntos importantes) ej la V 1.0 o la V 1.2
+	git tag dia_1
+
+	(por buenas practicas los tags deben ser todos en minúscula y
+	cuanto mucho con guiones bajos)
+
+
+Agregar al área de stage todo lo que este pendiente
+	git add . 
+
+	(El punto "." significativo todo lo que está en la carpeta)
+
+
+Para desplazarse entre tags
+	git checkout tags/dia_1
+
+	(Esto mueve el HEAD al tag)
+
+
+Moverse al final
+	git checkout main
+
+
+Comando para eliminar un commit en concreto de la línea de tiempo
+	git revert e4f5g6h
+
+	(Este comando puede ser algo peligroso y no se usa a menudo)
+	(Hacer revert con el HEAD puede ser peligroso y borrar en lo que
+       has estado trabajando)
+
+
+Crear ramas (branch)
+	git branch nombre_de_la_rama
+
+
+Moverse a una rama
+	git switch nombre_de_la_rama	
+
+	git switch main (rama main)
+
+
+Comando para emerger o combinar los cambios entre ramas 
+	git merge main (fusionar)
+
+
+Conflicto en GIT es cuando personas de dos ramas cambian la misma linea de código, si 
+Cambiarán el mismo fichero pero no la misma línea igual deja emerger ambas.
+
+
+Guardar temporalmente para continuar más tarde sin hacer un commit con stash
+	git stash (No genera un nuevo commit) 
+
+
+Ver los stash - proyectos sin terminar 
+	git stash list
+
+
+Recuperar todo lo que dejé para trabajar más tarde 
+	git stash pop
+
+
+Eliminar un stash
+	git stash drop
+
+	git stash drop . (Elimina todos los stash)
+
+
+Ver diferencias entre ramas con git diff 
+	git diff nombre_de_rama
+
+
+
+Dejar ramas suele crear problemas con el paso del tiempo porque se acumulan y es un caos
+Por lo que se eliminan una vez que ya emergen en la rama main.
+
+
+Eliminar ramas
+	git branch -d nombre_de_rama (-d es el comando para eliminar)
+
+
+Las ramas en git son consideradas áreas de trabajo temporales, de cosas en las que se trabaja
+Con algo en concreto pero en la que luego todo emergerá en la rama main
+
+
+Todos los commit y las ramas no se eliminan del todo pero si las eliminan de un área de trabajo para que no estorben. Pero se pueden acceder luego de ellos de una forma de ser necesario.
+
+  
+
+
+
+
+
+
